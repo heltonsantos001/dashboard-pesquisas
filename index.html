@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Pesquisas — Rosa Coral</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="dot"></span>
+            <h1>Pesquisas do Site</h1>
+        </div>
+        <button id="refresh" class="btn" type="button">Atualizar</button>
+    </header>
+
+    <main class="container">
+        <section class="filters">
+            <div class="field">
+                <label for="busca">Buscar termo</label>
+                <input id="busca" type="text" placeholder="Ex.: anel, brinco...">
+            </div>
+            <div class="field">
+                <label for="dataInicio">De</label>
+                <input id="dataInicio" type="date">
+            </div>
+            <div class="field">
+                <label for="dataFim">Até</label>
+                <input id="dataFim" type="date">
+            </div>
+            <button id="aplicar" class="btn primary" type="button">Aplicar filtros</button>
+        </section>
+
+        <section class="cards">
+            <div class="card"><span class="card-label">Total de pesquisas</span><strong class="card-value" id="statTotal">—</strong></div>
+            <div class="card"><span class="card-label">Sessões únicas</span><strong class="card-value" id="statSessoes">—</strong></div>
+            <div class="card"><span class="card-label">Termos distintos</span><strong class="card-value" id="statTermos">—</strong></div>
+        </section>
+
+        <section class="grid-two">
+            <div class="panel">
+                <h2>Termos mais buscados</h2>
+                <ul class="rank" id="topTermos"></ul>
+            </div>
+            <div class="panel">
+                <h2>Origens (UTM source)</h2>
+                <ul class="rank" id="topOrigens"></ul>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Pesquisas recentes</h2>
+                <span class="muted" id="tableInfo"></span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Pesquisa</th>
+                            <th>Título</th>
+                            <th>Origem</th>
+                            <th>Campanha</th>
+                            <th>Carrinho</th>
+                            <th>Tela</th>
+                            <th>Sessão</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+            <div class="pager">
+                <button id="prev" class="btn" type="button">Anterior</button>
+                <span id="pageInfo" class="muted">—</span>
+                <button id="next" class="btn" type="button">Próxima</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="status" class="status hidden"></div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
